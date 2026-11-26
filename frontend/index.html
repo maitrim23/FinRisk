@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinRisk</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f5bd3'/><path d='M7 22l6-7 4 4 8-10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>FinRisk</h1>
+        <p class="tagline">How likely is a company to go bankrupt within about two years?</p>
+      </div>
+    </div>
+    <div class="model-chip" id="model-chip">Loading model…</div>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-label="Choose a company">
+      <div class="tabs" role="tablist">
+        <button role="tab" class="tab active" data-tab="demo" aria-selected="true">Demo companies</button>
+        <button role="tab" class="tab" data-tab="input" aria-selected="false">Your statements</button>
+      </div>
+
+      <div class="tab-body" id="tab-demo">
+        <p class="hint">Real US companies the model never saw during training. Pick one to see its score and what drove it.</p>
+        <div class="table-wrap">
+          <table class="demo-table">
+            <thead><tr><th>Company</th><th>Year</th><th>Actual outcome</th><th class="num">Risk</th></tr></thead>
+            <tbody id="demo-rows"><tr><td colspan="4" class="muted">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-body hidden" id="tab-input">
+        <p class="hint">Enter values in <strong>$ millions</strong> as reported in the annual statements. The previous year is optional, but it lets the model use trends (growth, change in profitability).</p>
+        <div class="upload-row">
+          <label class="btn secondary file-btn">
+            Upload CSV <input type="file" id="csv-file" accept=".csv,text/csv">
+          </label>
+          <button class="btn link" id="csv-template" type="button">Download template</button>
+          <button class="btn link" id="clear-form" type="button">Clear</button>
+        </div>
+        <form id="statements-form" novalidate>
+          <label class="toggle"><input type="checkbox" id="use-previous" checked> Include previous year</label>
+          <div id="form-groups"></div>
+          <p class="form-error hidden" id="form-error" role="alert"></p>
+          <button class="btn primary" type="submit">Score company</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel result" aria-live="polite" id="result">
+      <div class="empty">
+        <div class="empty-icon" aria-hidden="true"></div>
+        <h2>No company scored yet</h2>
+        <p>Pick a demo company or enter financial statements to see the risk score and the reasons behind it.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p id="foot-metrics"></p>
+    <p>A learning project, not financial advice. The model predicts from accounting ratios only and knows nothing about news, management or the economy.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
