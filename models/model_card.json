@@ -1,0 +1,96 @@
+{
+  "model": "random_forest",
+  "params": {},
+  "imbalance_strategy": "none",
+  "features": [
+    "current_ratio",
+    "quick_ratio",
+    "wc_to_assets",
+    "current_assets_to_assets",
+    "current_liab_to_liab",
+    "liabilities_to_assets",
+    "lt_debt_to_assets",
+    "equity_to_assets",
+    "market_value_to_liabilities",
+    "negative_equity",
+    "roa",
+    "ebit_to_assets",
+    "ebitda_to_assets",
+    "retained_earnings_to_assets",
+    "net_margin",
+    "gross_margin",
+    "ebit_margin",
+    "opex_to_revenue",
+    "net_loss",
+    "asset_turnover",
+    "inventory_to_sales",
+    "receivables_to_sales",
+    "dep_amort_to_assets",
+    "market_to_book",
+    "market_value_to_assets",
+    "log_total_assets",
+    "log_net_sales",
+    "log_market_value",
+    "altman_z",
+    "has_history",
+    "sales_growth",
+    "asset_growth",
+    "delta_roa",
+    "delta_liabilities_to_assets",
+    "delta_current_ratio",
+    "delta_ebit_to_assets"
+  ],
+  "threshold": 0.0502,
+  "risk_bands": {
+    "low": [
+      0.0,
+      0.016733333333333333
+    ],
+    "medium": [
+      0.016733333333333333,
+      0.0502
+    ],
+    "high": [
+      0.0502,
+      1.0
+    ]
+  },
+  "calibration": "isotonic, fit on validation",
+  "target": "company fails within its last 2 observed years (about 2-year horizon)",
+  "data": {
+    "train_rows": 52218,
+    "val_rows": 10780,
+    "test_rows": 11470,
+    "test_positive_rate": 0.015170008718395816
+  },
+  "cv": {
+    "cv_pr_auc": 0.1478500925885806,
+    "cv_pr_auc_std": 0.029106797068122296,
+    "cv_roc_auc": 0.8543820351156004,
+    "seconds": 36.0
+  },
+  "test": {
+    "PR-AUC": 0.10365153236501654,
+    "ROC-AUC": 0.8453495897235518,
+    "recall": 0.3505747126436782,
+    "precision": 0.11984282907662082,
+    "F2": 0.25311203319502074,
+    "flagged share": 0.044376634699215343,
+    "Brier": 0.014140176002877541
+  },
+  "test_baselines": {
+    "logistic": {
+      "PR-AUC": 0.08666270592067957,
+      "ROC-AUC": 0.8116940998339358
+    },
+    "altman_z (Z<1.81)": {
+      "PR-AUC": 0.03161530590664209,
+      "ROC-AUC": 0.7457690241281626,
+      "recall": 0.7701149425287356,
+      "precision": 0.032351521004345726,
+      "F2": 0.1384869780901199,
+      "flagged share": 0.36111595466434177
+    }
+  },
+  "trained_at": "2026-11-26T18:28:09"
+}
