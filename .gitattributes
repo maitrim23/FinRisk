@@ -1,0 +1,9 @@
+# Store text files with LF line endings everywhere (Windows, Colab, Linux servers)
+* text=auto eol=lf
+*.ipynb text eol=lf
+
+# Never convert binary files
+*.joblib binary
+*.parquet binary
+*.zip binary
+*.png binary

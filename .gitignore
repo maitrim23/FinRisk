@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/*.csv
+data/processed/
+data/splits/
+# demo CSVs and models are small and needed by the app, so they ARE committed
+
+# personal notes, report, slides and talk script
+study.md
+docs/FinRisk_Report.docx
+docs/FinRisk_Presentation.pptx
+docs/Presentation_Script.md
